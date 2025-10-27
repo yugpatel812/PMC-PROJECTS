@@ -1,0 +1,8 @@
+<form (ngSubmit)="onSubmit()">
+  <input type="text" [(ngModel)]="expense.title" name="title" placeholder="Title" />
+  <input type="number" [(ngModel)]="expense.amount" name="amount" placeholder="Amount" />
+  <input type="text" [(ngModel)]="expense.category" name="category" placeholder="Category" />
+  <input type="date" [(ngModel)]="expense.date" name="date" />
+  <button type="submit">{{ expenseToEdit ? 'Update' : 'Add' }}</button>
+  <button *ngIf="expenseToEdit" type="button" (click)="onCancel()">Cancel</button>
+</form>

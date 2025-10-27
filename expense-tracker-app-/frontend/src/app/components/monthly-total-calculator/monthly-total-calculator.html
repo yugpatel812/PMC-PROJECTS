@@ -1,0 +1,21 @@
+<div class="card">
+    <h3 class="section-title">Calculate Monthly Expense Total</h3>
+    <div class="filter-form">
+        <label for="month">Month:</label>
+        <input type="number" id="month" [(ngModel)]="month" name="month" min="1" max="12" placeholder="Month (1-12)" />
+        
+        <label for="year">Year:</label>
+        <input type="number" id="year" [(ngModel)]="year" name="year" min="2000" [max]="currentYear" placeholder="Year" />
+        
+        <button (click)="onCalculate()">Calculate Total</button>
+    </div>
+</div>
+
+@if (monthlyTotal !== null) {
+  <div class="total-result">
+    <p>{{ message }}</p>
+    @if (monthlyTotal > 0) {
+      <p class="total">Monthly Total: {{ monthlyTotal | currency }}</p>
+    }
+  </div>
+}

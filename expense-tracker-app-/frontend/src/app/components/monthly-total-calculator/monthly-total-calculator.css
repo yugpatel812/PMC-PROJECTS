@@ -1,0 +1,27 @@
+/* Reusing common styles for card, section-title, filter-form, etc. */
+
+.total-result {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #e9f5ff; /* Light blue background */
+    border: 1px solid #b3d9ff;
+}
+
+.total {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #007bff;
+    margin-top: 10px;
+}
+
+.filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-form label {
+    font-weight: bold;
+}

@@ -1,0 +1,45 @@
+<div class="card">
+  <h3 class="section-title">Filter Expenses</h3>
+  <app-filter-bar
+    (filter)="onFilter($event.category, $event.startDate, $event.endDate)">
+  </app-filter-bar>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Amount</th>
+      <th>Category</th>
+      <th>Date</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (expense of expenses; track expense.id) {
+      @if (editingExpense?.id === expense.id) {
+        <tr>
+          <td colspan="5">
+            <app-expense-form
+              [expenseToEdit]="editingExpense"
+              (saveExpense)="onSave($event)"
+              (cancelEdit)="onCancelEdit()"
+              >
+            </app-expense-form>
+          </td>
+        </tr>
+      } @else {
+        <tr>
+          <td>{{ expense.title }}</td>
+          <td>{{ expense.amount | currency }}</td>
+          <td>{{ expense.category }}</td>
+          <td>{{ expense.date | date }}</td>
+          <td>
+            <button class="edit-btn" (click)="onEdit(expense)">Edit</button>
+            <button class="delete-btn" (click)="onDelete(expense.id!)">Delete</button>
+          </td>
+        </tr>
+      }
+    }
+  </tbody>
+</table>

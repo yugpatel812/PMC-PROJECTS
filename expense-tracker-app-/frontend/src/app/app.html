@@ -1,0 +1,10 @@
+<div class="container">
+  <h1>Expense Tracker</h1>
+  <nav class="nav-links">
+    <a class="nav-button" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">View Expenses</a>
+    <a class="nav-button" routerLink="/add-expense" routerLinkActive="active">Add New Expense</a>
+    <a class="nav-button" routerLink="/monthly-total" routerLinkActive="active">Monthly Total</a>
+  </nav>
+  <hr>
+  <router-outlet></router-outlet>
+</div>
